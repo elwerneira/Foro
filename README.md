@@ -1,6 +1,6 @@
 # Microservicio de Foro
 
-Proyecto de la Semana 5 de Desarrollo Full Stack III, continuando el trabajo de Semana 2. Es parte de un sistema de foros en línea y permite trabajar con categorías, temas y comentarios.
+Proyecto de la Semana 8 de Desarrollo Full Stack III, continuando el trabajo de las semanas 2 y 5. Es parte de un sistema de foros en línea y permite trabajar con categorías, temas y comentarios.
 
 El objetivo es practicar las operaciones de una API, guardar los datos en Oracle y probar sus respuestas desde Postman. Este servicio utiliza el puerto **8082** y se comunica con Usuarios, que funciona en el **8081**, para validar las cuentas.
 
