@@ -97,15 +97,19 @@ Agregar estas rutas a `http://localhost:8082` y reemplazar `{id}` por el ID del 
 Las rutas usan **`/temas` en plural**. El ID de un tema y el de su categoría son distintos datos; no asumir que tienen el mismo número.
 
 
-## Semana 5: patrón, arquetipo y AWS
+## Pruebas
 
-Aplicamos Builder al crear temas. El servicio construye una entidad nueva con los campos permitidos; el ID lo genera la base. Los cambios de un registro existente siguen usando PUT y verifican sus permisos.
+```powershell
+.\mvnw.cmd test
+```
 
-El arquetipo Maven está en `arquetipo`. La [guía de generación](arquetipo/README.md) permite instalar la plantilla y crear un proyecto con otro nombre y paquete. Se generó y probó un proyecto independiente: 6 pruebas H2 aprobadas. La plantilla contiene SQL, pruebas y Dockerfile; excluye wallets y accesos privados.
+Las pruebas utilizan H2 y no modifican Oracle. La colección está en `postman/foro.postman_collection.json`, con sus instrucciones en `postman/README.md`.
 
-Dirección AWS: http://3.86.216.48/api/foro/. La IP puede cambiar al reiniciar el laboratorio y el acceso HTTP está restringido a la IP autorizada. Usuarios debe estar iniciado para las operaciones protegidas de Foro.
+## Patrón y arquetipo
 
-El workflow `.github/workflows/semana5.yml` está preparado para generar el proyecto desde el arquetipo, probarlo y construir su imagen Docker desde esas fuentes. Todavía debe publicarse y ejecutarse en GitHub para demostrar el flujo completo. Los commits requieren autorización; mensaje acordado: `Sumativa semana 5`.
+Se aplica Builder al crear temas. El servicio construye una entidad nueva con los campos permitidos y el ID lo genera la base.
+
+El arquetipo Maven está en `arquetipo`. La [guía de generación](arquetipo/README.md) explica cómo instalar la plantilla y crear un proyecto con otro nombre y paquete. El proyecto generado pasa sus 7 pruebas H2. La plantilla no incluye wallets ni accesos privados.
 
 ## Cambios de Semana 8
 

@@ -1,13 +1,13 @@
 {
   "info": {
-    "name": "Semana 5 - Foro",
-    "description": "Pruebas de demostración independientes. Importar, revisar baseUrl y ejecutar en orden. Crea datos temporales y los elimina al final; no ejecutada automáticamente contra Oracle.",
+    "name": "Semana 8 - Foro",
+    "description": "Pruebas de demostración independientes. Importar, revisar baseUrl y ejecutar en orden. Crea datos temporales y los elimina al final.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://3.86.216.48/api/foro"
+      "value": "http://localhost:8082"
     },
     {
       "key": "categoriaId",
