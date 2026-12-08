@@ -74,6 +74,7 @@ class ForoApiTests {
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.autorId").value(3))
                 .andReturn().getResponse().getHeader("Location");
         mvc.perform(get(tema + "/comentarios")).andExpect(jsonPath("$.length()").value(1));
+        mvc.perform(get(tema)).andExpect(jsonPath("$.respuestas").value(1));
         mvc.perform(put(comentario).with(httpBasic("otro@foro.cl","ClaveDemo2026!"))
                 .contentType("application/json").content("{\"contenido\":\"Comentario actualizado\"}"))
                 .andExpect(status().isOk());
@@ -115,6 +116,23 @@ class ForoApiTests {
         mvc.perform(post("/temas").with(httpBasic("ana@foro.cl","ClaveDemo2026!"))
                 .contentType("application/json").content(datosTema(999999L))).andExpect(status().isServiceUnavailable());
         mvc.perform(get("/categorias")).andExpect(status().isOk());
+    }
+
+    @Test void contenidoBaneadoNoSeMuestra() throws Exception {
+        String tema = crearTema(categoria());
+        String comentario = mvc.perform(post(tema + "/comentarios").with(httpBasic("ana@foro.cl","ClaveDemo2026!"))
+                .contentType("application/json").content("{\"contenido\":\"Spam\"}"))
+                .andReturn().getResponse().getHeader("Location");
+        var c = comentarios.findAll().getFirst();
+        c.setMotivoBaneo("Publicidad"); comentarios.save(c);
+        mvc.perform(get(tema + "/comentarios")).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get(comentario)).andExpect(status().isNotFound());
+        var t = temas.findAll().getFirst();
+        t.setMotivoBaneo("Incumple las normas"); temas.save(t);
+        mvc.perform(get("/temas")).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get(tema)).andExpect(status().isNotFound());
+        mvc.perform(put(tema).with(httpBasic("ana@foro.cl","ClaveDemo2026!"))
+                .contentType("application/json").content(datosTema(t.getCategoria().getId()))).andExpect(status().isNotFound());
     }
 
     @Test void publicarNoSobrescribeTemaNiPermiteSuplantarAutor() throws Exception {

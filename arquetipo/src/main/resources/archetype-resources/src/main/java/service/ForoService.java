@@ -29,7 +29,7 @@ public class ForoService {
                             @NotBlank @Size(max=4000) String contenido,
                             @NotNull @Positive Long categoriaId) {}
     public record DatosComentario(@NotBlank @Size(max=2000) String contenido) {}
-    public record TemaVista(Long id, String titulo, String contenido, Long categoriaId, Long autorId) {}
+    public record TemaVista(Long id, String titulo, String contenido, Long categoriaId, Long autorId, long respuestas) {}
     public record ComentarioVista(Long id, String contenido, Long temaId, Long autorId) {}
 
     @Transactional(readOnly=true)
@@ -60,7 +60,7 @@ public class ForoService {
     public List<TemaVista> temas(String busqueda) {
         var encontrados = busqueda == null || busqueda.isBlank() ? temas.findAll()
                 : temas.findByTituloContainingIgnoreCaseOrContenidoContainingIgnoreCase(busqueda.trim(), busqueda.trim());
-        return encontrados.stream().map(this::vista).toList();
+        return encontrados.stream().filter(t -> t.getMotivoBaneo() == null).map(this::vista).toList();
     }
 
     @Transactional(readOnly=true)
@@ -97,7 +97,7 @@ public class ForoService {
     @Transactional(readOnly=true)
     public List<ComentarioVista> comentarios(Long temaId) {
         buscarTema(temaId);
-        return comentarios.findByTemaId(temaId).stream().map(this::vista).toList();
+        return comentarios.findByTemaId(temaId).stream().filter(c -> c.getMotivoBaneo() == null).map(this::vista).toList();
     }
 
     @Transactional(readOnly=true)
@@ -125,11 +125,13 @@ public class ForoService {
     }
 
     private Tema buscarTema(Long id) {
-        return temas.findById(id).orElseThrow(() -> ausente("Tema"));
+        return temas.findById(id).filter(t -> t.getMotivoBaneo() == null).orElseThrow(() -> ausente("Tema"));
     }
 
     private Comentario buscarComentario(Long id) {
-        return comentarios.findById(id).orElseThrow(() -> ausente("Comentario"));
+        return comentarios.findById(id)
+                .filter(c -> c.getMotivoBaneo() == null && c.getTema().getMotivoBaneo() == null)
+                .orElseThrow(() -> ausente("Comentario"));
     }
 
     private ResponseStatusException ausente(String entidad) {
@@ -143,7 +145,8 @@ public class ForoService {
     }
 
     private TemaVista vista(Tema t) {
-        return new TemaVista(t.getId(), t.getTitulo(), t.getContenido(), t.getCategoria().getId(), t.getAutorId());
+        return new TemaVista(t.getId(), t.getTitulo(), t.getContenido(), t.getCategoria().getId(), t.getAutorId(),
+                comentarios.countByTemaIdAndMotivoBaneoIsNull(t.getId()));
     }
 
     private ComentarioVista vista(Comentario c) {

@@ -16,6 +16,9 @@ public class Tema {
     private String contenido;
     @Column(name="autor_id", nullable=false)
     private Long autorId;
+    // Con motivo = baneado; lo escribe el microservicio de moderacion.
+    @Column(name="motivo_baneo", length=500)
+    private String motivoBaneo;
     @ManyToOne(fetch=FetchType.LAZY, optional=false)
     @JoinColumn(name="categoria_id", nullable=false)
     private Categoria categoria;

@@ -53,7 +53,7 @@ Los autores corresponden a cuentas de Usuarios. No hay una clave foránea entre 
 Primero iniciar Usuarios en su propia terminal. Después abrir otra terminal PowerShell para Foro:
 
 ```powershell
-cd "C:\Users\Elwer\Documents\Duoc\FullStack lll\Semana 5\foro"
+cd "C:\Users\Elwer\Documents\Duoc\FullStack lll\Semana 8\foro"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -106,3 +106,7 @@ El arquetipo Maven está en `arquetipo`. La [guía de generación](arquetipo/REA
 Dirección AWS: http://3.86.216.48/api/foro/. La IP puede cambiar al reiniciar el laboratorio y el acceso HTTP está restringido a la IP autorizada. Usuarios debe estar iniciado para las operaciones protegidas de Foro.
 
 El workflow `.github/workflows/semana5.yml` está preparado para generar el proyecto desde el arquetipo, probarlo y construir su imagen Docker desde esas fuentes. Todavía debe publicarse y ejecutarse en GitHub para demostrar el flujo completo. Los commits requieren autorización; mensaje acordado: `Sumativa semana 5`.
+
+## Cambios de Semana 8
+
+Un tema o comentario con `motivo_baneo` está baneado y deja de mostrarse. Esa columna la escribe el microservicio `moderacion`. En una base ya creada, ejecutar una sola vez `sql/semana8-moderacion.sql`. Cada tema entrega además `respuestas`, el número de comentarios visibles.
